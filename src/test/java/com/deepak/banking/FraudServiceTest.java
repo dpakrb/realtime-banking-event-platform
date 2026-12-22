@@ -1,6 +1,7 @@
 package com.deepak.banking;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.deepak.banking.fraud.FraudService;
@@ -41,7 +42,7 @@ class FraudServiceTest {
   }
 
   @Test
-  void nullEventIsSuspicious() {
-    assertTrue(fraudService.isSuspicious(null));
+  void nullEventIsRejected() {
+    assertThrows(NullPointerException.class, () -> fraudService.isSuspicious(null));
   }
 }
